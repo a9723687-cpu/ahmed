@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3d2e">
+  <title>A Little Christmas Surprise 🎁</title>
+  <style>
+    :root {
+      --green: #0b3d2e;
+      --green2: #146b4b;
+      --red: #c6283d;
+      --gold: #ffd166;
+      --cream: #fff8e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      display: grid; place-items: center; padding: 24px;
+      color: var(--cream); font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, #ffffff22 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 25%, #ffffff1c 0 2px, transparent 3px),
+        linear-gradient(145deg, #06291f, var(--green) 55%, #071f1a);
+      background-size: 90px 90px, 130px 130px, auto;
+    }
+    .card {
+      width: min(100%, 520px); text-align: center; padding: 34px 24px 30px;
+      border: 1px solid #ffffff2b; border-radius: 28px;
+      background: #ffffff10; box-shadow: 0 24px 70px #0006;
+      backdrop-filter: blur(10px);
+    }
+    .eyebrow { color: var(--gold); letter-spacing: .18em; font-size: .75rem; font-weight: 800; }
+    h1 { margin: 12px 0 8px; font-size: clamp(2rem, 8vw, 3.1rem); line-height: 1.05; }
+    p { color: #e8f3eb; line-height: 1.6; margin: 10px auto; max-width: 390px; }
+    .gift-wrap { height: 220px; display: grid; place-items: center; margin: 12px 0 8px; }
+    .gift {
+      position: relative; width: 154px; height: 126px; cursor: pointer;
+      animation: bob 2.2s ease-in-out infinite; transform-origin: bottom center;
+      filter: drop-shadow(0 16px 14px #0005);
+    }
+    .box { position: absolute; bottom: 0; left: 0; width: 154px; height: 100px;
+      background: linear-gradient(135deg, #ed4052, #a9142b); border-radius: 8px 8px 13px 13px; }
+    .box:before { content:""; position:absolute; left:63px; top:0; width:28px; height:100%; background:var(--gold); }
+    .lid { position:absolute; z-index:2; top:18px; left:-9px; width:172px; height:28px;
+      border-radius:8px; background:linear-gradient(135deg,#ff6370,#c51f38); }
+    .lid:before { content:""; position:absolute; left:72px; top:0; width:28px; height:28px; background:var(--gold); }
+    .bow { position:absolute; z-index:3; top:-8px; left:57px; width:40px; height:29px; }
+    .bow:before,.bow:after { content:""; position:absolute; width:25px; height:19px; border:7px solid var(--gold); border-radius:50% 50% 8px 50%; }
+    .bow:before { left:-8px; transform:rotate(25deg); }
+    .bow:after { right:-8px; transform:scaleX(-1) rotate(25deg); }
+    @keyframes bob { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-12px) rotate(2deg)} }
+    button {
+      border:0; border-radius:999px; padding:15px 27px; min-width:210px;
+      color:#173326; background:linear-gradient(135deg,#ffe49a,var(--gold));
+      font-size:1rem; font-weight:900; cursor:pointer;
+      box-shadow:0 8px 24px #0004; transition:transform .15s, filter .15s;
+    }
+    button:hover { transform:translateY(-2px); filter:brightness(1.04); }
+    button:active { transform:translateY(1px); }
+    button:focus-visible { outline:3px solid white; outline-offset:4px; }
+    .result { display:none; margin:22px auto 0; padding:18px 16px; border-radius:18px;
+      background:#071f1a99; border:1px solid #ffffff2b; animation:pop .35s ease-out; }
+    .result.show { display:block; }
+    .result strong { display:block; color:var(--gold); font-size:clamp(1.4rem,6vw,2rem); margin-bottom:6px; }
+    @keyframes pop { from{opacity:0;transform:scale(.88)} to{opacity:1;transform:scale(1)} }
+    .snow { position:fixed; top:-20px; color:#fff; opacity:.7; pointer-events:none; animation:fall linear infinite; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(360deg); } }
+    .small { font-size:.78rem; color:#c8ddd0; margin-top:20px; }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">A LITTLE SOMETHING FOR DECEMBER</div>
+    <h1>Merry Christmas! 🎄</h1>
+    <p>Someone left a little gift for you. Go on… open it. 🎁</p>
+
+    <div class="gift-wrap" aria-label="A bouncing red Christmas present">
+      <div class="gift" aria-hidden="true">
+        <div class="bow"></div><div class="lid"></div><div class="box"></div>
+      </div>
+    </div>
+
+    <button id="openGift" type="button">Open your gift 🎁</button>
+
+    <section class="result" id="result" aria-live="polite">
+      <strong>YOU GOT… NOTHING! 😂</strong>
+      <div>Congratulations! You have officially been gifted 3 seconds of confusion. 🎅</div>
+      <div style="font-size:2rem;margin-top:10px">🎄🤡🎄</div>
+    </section>
+
+    <div class="small">A harmless little Christmas prank. No downloads, sign-ins, or personal details.</div>
+  </main>
+
+  <script>
+    // Small snowflakes, created locally in the browser.
+    for (let i = 0; i < 22; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'snow';
+      flake.textContent = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (10 + Math.random() * 13) + 'px';
+      flake.style.animationDuration = (7 + Math.random() * 9) + 's';
+      flake.style.animationDelay = (-Math.random() * 12) + 's';
+      document.body.appendChild(flake);
+    }
+
+    const button = document.getElementById('openGift');
+    const result = document.getElementById('result');
+    let opened = false;
+
+    function playFunnyJingle() {
+      // Uses Web Audio only after the visitor taps; no external audio or autoplay.
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = new AudioContext();
+      const notes = [
+        [659, 0], [784, .16], [988, .32], [523, .58], [392, .82]
+      ];
+      notes.forEach(([frequency, start], index) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = index === notes.length - 1 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(frequency, ctx.currentTime + start);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + start);
+        gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + start + .025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + .22);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + start);
+        osc.stop(ctx.currentTime + start + .24);
+      });
+      setTimeout(() => ctx.close(), 1800);
+    }
+
+    button.addEventListener('click', () => {
+      if (opened) {
+        result.classList.toggle('show');
+        return;
+      }
+      opened = true;
+      result.classList.add('show');
+      button.textContent = 'Open again 😂';
+      playFunnyJingle();
+    });
+  </script>
+</body>
+</html>
